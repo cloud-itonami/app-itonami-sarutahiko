@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sarutahiko-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSarutahiko",
+  "ontologySha256": "49d739e9eb0214f0f3ea4e42fa29bfa6d578dcb58e30c1035fa4e98767531ca1",
+  "ontologyMetadataSha256": "c5d58963d43252d445a1438541057252ea17d92003c5b53e5c4e6a456521d5f2",
+  "sdkTreeSha256": "e5e9dcb76440edee1fc2e138dcb800570cbfaea19ec5c1fb5dfa3aa3f62b8e9b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b3fd2f61fa4ef6bb80cd5a62b44e9c166b6e19dab02b3f75d7e8da6ac4d84e84"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "95c44063c34e9c0024ebad52fa32239f6a504dc206f66ab12b0b433022b95f22"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3a78154ffe13894696bad29b55ca15e48df12086075881f4cd5eba3029b978ab"
+    },
+    {
+      "path": "sdk/ontology/actions/bindVinAttestation.ts",
+      "sha256": "b4bc761b9043ebf0708667a187e002f70a24fe7f636b5e484d53fb96c7c11330"
+    },
+    {
+      "path": "sdk/ontology/actions/conductEmissionsAudit.ts",
+      "sha256": "3c60f1efbf35c9b2b0aa3f0a543784302f57c0a92c00a7bc382b9c7fb69e1c06"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateFrameFabrication.ts",
+      "sha256": "90f2147b1e290816c6e11368e443def8e257a573c5991994aba45fa57e4c9368"
+    },
+    {
+      "path": "sdk/ontology/actions/releaseVehicleUnit.ts",
+      "sha256": "bcc6efcab6efa27c1cd870833566b31d8ee9f13c2a082e749aee5667eac99098"
+    },
+    {
+      "path": "sdk/ontology/actions/signStageAttestation.ts",
+      "sha256": "4b19d9ff9b7b7af5c1bf3524187e1fe91a3743586f77b6cb9269417b0e950f9b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "705f9f3a097d87e241622266562fda6ad2bf12bc2f7ed42948754b115f3270c6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7585ab13b7f84ff397f34f955358c26f0e662bd63575dc831df96887975a72d2"
+    },
+    {
+      "path": "sdk/ontology/objects/EmissionsAuditRecord.ts",
+      "sha256": "2258103f89c454c3eef1026d789c9167299956963373d83f8f86c9aa9891e2cc"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionCell.ts",
+      "sha256": "2c83a4db00d83b1642855cf0b224aacfed4cf204789594bd4d5f0c87b74e9517"
+    },
+    {
+      "path": "sdk/ontology/objects/QualityAttestation.ts",
+      "sha256": "df1bd92b49de636c0b8160247bf56200926c176b767c8f50268bd0583259e505"
+    },
+    {
+      "path": "sdk/ontology/objects/VehicleOrder.ts",
+      "sha256": "cfd7803fb52006137cd7da13e3cd9e00c6c6645c2f6e37d036a2a24b0e1d93eb"
+    },
+    {
+      "path": "sdk/ontology/objects/VehicleUnit.ts",
+      "sha256": "c15f2fa09267714630d9e6b143634bfdbf40ad449aba8dc828ba10121f3197d4"
+    },
+    {
+      "path": "sdk/ontology/objects/VinAttestationBinder.ts",
+      "sha256": "73758e8ee696eb5901ec7bc023a79414b32ab25c034d3083712025b8d95562f3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
