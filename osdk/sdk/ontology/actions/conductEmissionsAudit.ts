@@ -20,7 +20,13 @@ export namespace conductEmissionsAudit {
     auditResult: {
       displayName: 'AuditResult';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,23 +53,41 @@ export namespace conductEmissionsAudit {
       nullable: false;
       type: 'string';
     };
+    fuelConsumption: {
+      displayName: 'FuelConsumption';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    noxEmissionLevel: {
-      displayName: 'NoxEmissionLevel';
+    noxEmission: {
+      displayName: 'NoxEmission';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    pmEmissionLevel: {
-      displayName: 'PmEmissionLevel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pmEmission: {
+      displayName: 'PmEmission';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +104,14 @@ export namespace conductEmissionsAudit {
   };
 
   /**
-   * Logs NOx and PM emission measurements and records the overall audit result for a vehicle unit.
+   * Records NOx, PM, and fuel consumption measurements for a VehicleUnit and determines pass/fail against regulatory thresholds.
    */
   export interface Params {
     readonly auditedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly auditResult: ActionParam.PrimitiveType<'string'>;
+    readonly auditResult?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +121,17 @@ export namespace conductEmissionsAudit {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fuelConsumption: ActionParam.PrimitiveType<'double'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly noxEmissionLevel: ActionParam.PrimitiveType<'double'>;
+    readonly noxEmission: ActionParam.PrimitiveType<'double'>;
 
-    readonly pmEmissionLevel: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pmEmission: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace conductEmissionsAudit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs NOx and PM emission measurements and records the overall audit result for a vehicle unit.
+     * Records NOx, PM, and fuel consumption measurements for a VehicleUnit and determines pass/fail against regulatory thresholds.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: conductEmissionsAudit.Params,
@@ -124,28 +156,32 @@ export namespace conductEmissionsAudit {
 }
 
 /**
- * Logs NOx and PM emission measurements and records the overall audit result for a vehicle unit.
+ * Records NOx, PM, and fuel consumption measurements for a VehicleUnit and determines pass/fail against regulatory thresholds.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} [auditedAt]
- * @param {ActionParam.PrimitiveType<"string">} auditResult
+ * @param {ActionParam.PrimitiveType<"string">} [auditResult]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} fuelConsumption
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} noxEmissionLevel
- * @param {ActionParam.PrimitiveType<"double">} pmEmissionLevel
+ * @param {ActionParam.PrimitiveType<"double">} noxEmission
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} pmEmission
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface conductEmissionsAudit extends ActionDefinition<conductEmissionsAudit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'conductEmissionsAudit';
-    description: 'Logs NOx and PM emission measurements and records the overall audit result for a vehicle unit.';
+    description: 'Records NOx, PM, and fuel consumption measurements for a VehicleUnit and determines pass/fail against regulatory thresholds.';
     displayName: 'Conduct Emissions Audit';
     modifiedEntities: {
       EmissionsAuditRecord: {

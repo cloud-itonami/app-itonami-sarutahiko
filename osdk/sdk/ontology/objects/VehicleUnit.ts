@@ -5,7 +5,6 @@ import type { VehicleOrder } from './VehicleOrder.js';
 import type { ProductionCell } from './ProductionCell.js';
 import type { QualityAttestation } from './QualityAttestation.js';
 import type { EmissionsAuditRecord } from './EmissionsAuditRecord.js';
-import type { VinAttestationBinder } from './VinAttestationBinder.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,35 +20,43 @@ import type {
 
 export namespace VehicleUnit {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'cabSerial'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'currentCell'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'frameSerial'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'powertrainLotId'
     | 'productionStage'
-    | 'startedAt'
-    | 'steelLotId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'vin';
 
   export interface Links {
-    readonly binders: VinAttestationBinder.ObjectSet;
-    readonly cells: ProductionCell.ObjectSet;
-    readonly emissionsAudits: EmissionsAuditRecord.ObjectSet;
-    readonly parentOrder: $SingleLinkAccessor<VehicleOrder>;
+    readonly emissionsAuditRecords: EmissionsAuditRecord.ObjectSet;
+    readonly productionCells: ProductionCell.ObjectSet;
     readonly qualityAttestations: QualityAttestation.ObjectSet;
+    readonly sourceOrder: $SingleLinkAccessor<VehicleOrder>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CabSerial'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly cabSerial: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,9 +90,27 @@ export namespace VehicleUnit {
     /**
      *   property status: active
      *
+     *   display name: 'FrameSerial'
+     */
+    readonly frameSerial: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PowertrainLotId'
+     */
+    readonly powertrainLotId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +120,9 @@ export namespace VehicleUnit {
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SteelLotId'
-     */
-    readonly steelLotId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +171,7 @@ export interface VehicleUnit extends $ObjectTypeDefinition {
     strictProps: VehicleUnit.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VehicleUnit';
-    description: 'A physical heavy truck in production, tracked from frame fabrication through final VIN attestation.';
+    description: 'A physical heavy truck in production, tracked from frame fabrication through final marriage and road test.';
     displayName: 'Vehicle Unit';
     icon: {
       type: 'blueprint';
@@ -161,17 +180,16 @@ export interface VehicleUnit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      binders: $ObjectMetadata.Link<VinAttestationBinder, true>;
-      cells: $ObjectMetadata.Link<ProductionCell, true>;
-      emissionsAudits: $ObjectMetadata.Link<EmissionsAuditRecord, true>;
-      parentOrder: $ObjectMetadata.Link<VehicleOrder, false>;
+      emissionsAuditRecords: $ObjectMetadata.Link<EmissionsAuditRecord, true>;
+      productionCells: $ObjectMetadata.Link<ProductionCell, true>;
       qualityAttestations: $ObjectMetadata.Link<QualityAttestation, true>;
+      sourceOrder: $ObjectMetadata.Link<VehicleOrder, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -180,9 +198,15 @@ export interface VehicleUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CabSerial'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      cabSerial: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +240,27 @@ export interface VehicleUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FrameSerial'
+       */
+      frameSerial: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PowertrainLotId'
+       */
+      powertrainLotId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +270,9 @@ export interface VehicleUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SteelLotId'
-       */
-      steelLotId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

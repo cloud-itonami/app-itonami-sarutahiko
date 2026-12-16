@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-sarutahiko
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.sarutahikoheavytruckmanufacturing.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-sarutahiko")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 8395)
+    (:md/sha256 "13ef619dd9d3511a611c4a7cef2f5adc3630a713ca5f33abfaf448da951dda62"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 3327)
+    (:md/sha256 "d139d4f07620814dd92d0530be305844c47b43bc918f91213a79f7be5ad0adf9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 10115)
+    (:md/sha256 "b1249bf5e3bc411bee55085abdbce1b0b71700ce790413aec9008bceecbcf62c"))
+
+)

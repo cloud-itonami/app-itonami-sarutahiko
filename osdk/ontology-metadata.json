@@ -2,7 +2,7 @@
   "actionTypes": {
     "bind-vin-attestation": {
       "apiName": "bind-vin-attestation",
-      "description": "Aggregates all stage attestations for a vehicle unit and issues the final 17-character VIN.",
+      "description": "Aggregates all QualityAttestations for a VehicleUnit into a VinAttestationBinder, computing the binder digest and checking settlement readiness.",
       "displayName": "Bind VIN Attestation",
       "operations": [
         {
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "boundAt": {
+        "binderDigest": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BoundAt",
+          "displayName": "BinderDigest",
           "required": true,
           "typeClasses": []
         },
@@ -27,6 +27,15 @@
           "description": "",
           "displayName": "BoundVin",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,12 +127,39 @@
             }
           }
         },
-        "isReleased": {
+        "isSettlementReady": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsReleased",
+          "displayName": "IsSettlementReady",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sealedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SealedAt",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +196,7 @@
     },
     "conduct-emissions-audit": {
       "apiName": "conduct-emissions-audit",
-      "description": "Logs NOx and PM emission measurements and records the overall audit result for a vehicle unit.",
+      "description": "Records NOx, PM, and fuel consumption measurements for a VehicleUnit and determines pass/fail against regulatory thresholds.",
       "displayName": "Conduct Emissions Audit",
       "operations": [
         {
@@ -175,7 +211,7 @@
           },
           "description": "",
           "displayName": "AuditResult",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "auditedAt": {
@@ -184,6 +220,15 @@
           },
           "description": "",
           "displayName": "AuditedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -241,6 +286,15 @@
             }
           }
         },
+        "fuelConsumption": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FuelConsumption",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -276,22 +330,40 @@
             }
           }
         },
-        "noxEmissionLevel": {
+        "noxEmission": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "NoxEmissionLevel",
+          "displayName": "NoxEmission",
           "required": true,
           "typeClasses": []
         },
-        "pmEmissionLevel": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pmEmission": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "PmEmissionLevel",
+          "displayName": "PmEmission",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +390,7 @@
     },
     "initiate-frame-fabrication": {
       "apiName": "initiate-frame-fabrication",
-      "description": "Transitions a vehicle unit into the frame fabrication cell, consuming steel lot material and starting the production cycle.",
+      "description": "Creates a new VehicleUnit from a locked VehicleOrder, assigns a VIN, and transitions the unit into the frame fabrication cell.",
       "displayName": "Initiate Frame Fabrication",
       "operations": [
         {
@@ -327,12 +399,21 @@
         }
       ],
       "parameters": {
-        "completedAt": {
+        "cabSerial": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompletedAt",
+          "displayName": "CabSerial",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -399,6 +480,15 @@
             }
           }
         },
+        "frameSerial": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FrameSerial",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -434,6 +524,24 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "powertrainLotId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PowertrainLotId",
+          "required": false,
+          "typeClasses": []
+        },
         "productionStage": {
           "dataType": {
             "type": "string"
@@ -443,21 +551,12 @@
           "required": true,
           "typeClasses": []
         },
-        "startedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "steelLotId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SteelLotId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -494,7 +593,7 @@
     },
     "release-vehicle-unit": {
       "apiName": "release-vehicle-unit",
-      "description": "Marks a completed vehicle unit as released for delivery, advancing its production stage to final.",
+      "description": "Marks a VehicleUnit as road-test-passed and ready for final settlement, transitioning its production stage to released.",
       "displayName": "Release Vehicle Unit",
       "operations": [
         {
@@ -503,12 +602,21 @@
         }
       ],
       "parameters": {
-        "completedAt": {
+        "cabSerial": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompletedAt",
+          "displayName": "CabSerial",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -575,6 +683,15 @@
             }
           }
         },
+        "frameSerial": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FrameSerial",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -610,6 +727,24 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "powertrainLotId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PowertrainLotId",
+          "required": false,
+          "typeClasses": []
+        },
         "productionStage": {
           "dataType": {
             "type": "string"
@@ -619,21 +754,12 @@
           "required": true,
           "typeClasses": []
         },
-        "startedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "steelLotId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SteelLotId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -670,7 +796,7 @@
     },
     "sign-stage-attestation": {
       "apiName": "sign-stage-attestation",
-      "description": "Records a signed quality attestation for a manufacturing stage, validating pass/fail and defect notes.",
+      "description": "Creates and signs a QualityAttestation for a given production stage, computing the validation digest and binding it to the attesting authority DID.",
       "displayName": "Sign Stage Attestation",
       "operations": [
         {
@@ -688,6 +814,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -695,15 +830,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "defectNotes": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DefectNotes",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -786,12 +912,30 @@
             }
           }
         },
-        "passResult": {
+        "isEgressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "PassResult",
+          "displayName": "IsEgressPermitted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -838,117 +982,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-sarutahiko under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "EmissionsAuditRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,11 +1093,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "vehicleUnit",
+          "apiName": "auditedUnit",
           "cardinality": "ONE",
-          "displayName": "vehicleUnit",
+          "displayName": "auditedUnit",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VehicleUnit.has-emissions-audit.EmissionsAuditRecord",
+          "linkTypeRid": "ri.VehicleUnit.audited-for-emissions.EmissionsAuditRecord",
           "objectTypeApiName": "VehicleUnit",
           "status": "ACTIVE"
         }
@@ -970,7 +1106,7 @@
         "aliases": [],
         "apiName": "EmissionsAuditRecord",
         "datasources": [],
-        "description": "An emissions compliance audit record for a vehicle unit, capturing regulatory test results.",
+        "description": "An emissions audit record capturing regulatory compliance measurements for a vehicle unit prior to release.",
         "displayName": "Emissions Audit Record",
         "icon": {
           "color": "#2D72D2",
@@ -998,6 +1134,18 @@
             },
             "displayName": "AuditedAt",
             "rid": "ri.EmissionsAuditRecord.auditedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EmissionsAuditRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1052,6 +1200,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fuelConsumption": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FuelConsumption",
+            "rid": "ri.EmissionsAuditRecord.fuelConsumption",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1064,24 +1224,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "noxEmissionLevel": {
+          "noxEmission": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "NoxEmissionLevel",
-            "rid": "ri.EmissionsAuditRecord.noxEmissionLevel",
+            "displayName": "NoxEmission",
+            "rid": "ri.EmissionsAuditRecord.noxEmission",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pmEmissionLevel": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EmissionsAuditRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pmEmission": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "PmEmissionLevel",
-            "rid": "ri.EmissionsAuditRecord.pmEmissionLevel",
+            "displayName": "PmEmission",
+            "rid": "ri.EmissionsAuditRecord.pmEmission",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EmissionsAuditRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1122,7 +1306,7 @@
     "ProductionCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1131,9 +1315,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "vehicleUnits",
+          "apiName": "processedUnits",
           "cardinality": "ONE",
-          "displayName": "vehicleUnits",
+          "displayName": "processedUnits",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.VehicleUnit.processed-by-cell.ProductionCell",
           "objectTypeApiName": "VehicleUnit",
@@ -1144,7 +1328,7 @@
         "aliases": [],
         "apiName": "ProductionCell",
         "datasources": [],
-        "description": "A manufacturing cell (frame fabrication, powertrain assembly, cab body forming, etc.) that processes vehicles at a defined stage.",
+        "description": "A modular manufacturing cell (frame fabrication, powertrain assembly, cab body forming, electrical integration, paint finishing, final marriage, quality road test, emissions audit)",
         "displayName": "Production Cell",
         "icon": {
           "color": "#2D72D2",
@@ -1154,24 +1338,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "cellName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellName",
-            "rid": "ri.ProductionCell.cellName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProductionCell.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cellSequence": {
+          "capacityPerShift": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "CellSequence",
-            "rid": "ri.ProductionCell.cellSequence",
+            "displayName": "CapacityPerShift",
+            "rid": "ri.ProductionCell.capacityPerShift",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CellCode",
+            "rid": "ri.ProductionCell.cellCode",
             "status": {
               "type": "active"
             },
@@ -1184,6 +1380,30 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ProductionCell.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currentThroughput": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CurrentThroughput",
+            "rid": "ri.ProductionCell.currentThroughput",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.ProductionCell.displayName",
             "status": {
               "type": "active"
             },
@@ -1262,6 +1482,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProductionCell.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProductionCell.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1296,7 +1540,7 @@
     "QualityAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1305,12 +1549,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "vehicleUnit",
+          "apiName": "attestedUnit",
           "cardinality": "ONE",
-          "displayName": "vehicleUnit",
+          "displayName": "attestedUnit",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VehicleUnit.has-quality-attestations.QualityAttestation",
+          "linkTypeRid": "ri.VehicleUnit.attested-by-quality.QualityAttestation",
           "objectTypeApiName": "VehicleUnit",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "vinAttestationBinders",
+          "cardinality": "MANY",
+          "displayName": "vinAttestationBinders",
+          "linkTypeRid": "ri.QualityAttestation.binder-aggregates-attestations.VinAttestationBinder",
+          "objectTypeApiName": "VinAttestationBinder",
           "status": "ACTIVE"
         }
       ],
@@ -1318,7 +1570,7 @@
         "aliases": [],
         "apiName": "QualityAttestation",
         "datasources": [],
-        "description": "A signed attestation record for a specific manufacturing stage (frame, electrical, emissions, paint, powertrain, marriage, road test).",
+        "description": "A signed quality attestation record for a specific production stage, binding the attestation digest to the vehicle unit and cell.",
         "displayName": "Quality Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1340,24 +1592,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.QualityAttestation.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.QualityAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "defectNotes": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DefectNotes",
-            "rid": "ri.QualityAttestation.defectNotes",
+            "displayName": "CreatedAt",
+            "rid": "ri.QualityAttestation.createdAt",
             "status": {
               "type": "active"
             },
@@ -1412,12 +1664,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passResult": {
+          "isEgressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "PassResult",
-            "rid": "ri.QualityAttestation.passResult",
+            "displayName": "IsEgressPermitted",
+            "rid": "ri.QualityAttestation.isEgressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.QualityAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.QualityAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1482,7 +1758,7 @@
     "VehicleOrder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1497,13 +1773,31 @@
           "linkTypeRid": "ri.VehicleOrder.ordered-vehicle-units.VehicleUnit",
           "objectTypeApiName": "VehicleUnit",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.sarutahiko-heavy-truck-manufacturing-to-repository-anchor.VehicleOrder",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.sarutahiko-heavy-truck-manufacturing-to-canonical-parent.VehicleOrder",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "VehicleOrder",
         "datasources": [],
-        "description": "A customer order for a heavy truck specifying configuration, drive type, and delivery requirements.",
+        "description": "A customer order for a Class-8 heavy truck specifying configuration, drive layout, and delivery window.",
         "displayName": "Vehicle Order",
         "icon": {
           "color": "#2D72D2",
@@ -1513,6 +1807,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VehicleOrder.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1597,6 +1903,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isLocked": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsLocked",
+            "rid": "ri.VehicleOrder.isLocked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VehicleOrder.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "orderNumber": {
             "dataType": {
               "type": "string"
@@ -1615,6 +1945,18 @@
             },
             "displayName": "OrderStatus",
             "rid": "ri.VehicleOrder.orderStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VehicleOrder.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1667,7 +2009,7 @@
     "VehicleUnit": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1676,18 +2018,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentOrder",
+          "apiName": "sourceOrder",
           "cardinality": "ONE",
-          "displayName": "parentOrder",
+          "displayName": "sourceOrder",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.VehicleOrder.ordered-vehicle-units.VehicleUnit",
           "objectTypeApiName": "VehicleOrder",
           "status": "ACTIVE"
         },
         {
-          "apiName": "cells",
+          "apiName": "productionCells",
           "cardinality": "MANY",
-          "displayName": "cells",
+          "displayName": "productionCells",
           "linkTypeRid": "ri.VehicleUnit.processed-by-cell.ProductionCell",
           "objectTypeApiName": "ProductionCell",
           "status": "ACTIVE"
@@ -1696,24 +2038,16 @@
           "apiName": "qualityAttestations",
           "cardinality": "MANY",
           "displayName": "qualityAttestations",
-          "linkTypeRid": "ri.VehicleUnit.has-quality-attestations.QualityAttestation",
+          "linkTypeRid": "ri.VehicleUnit.attested-by-quality.QualityAttestation",
           "objectTypeApiName": "QualityAttestation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "emissionsAudits",
+          "apiName": "emissionsAuditRecords",
           "cardinality": "MANY",
-          "displayName": "emissionsAudits",
-          "linkTypeRid": "ri.VehicleUnit.has-emissions-audit.EmissionsAuditRecord",
+          "displayName": "emissionsAuditRecords",
+          "linkTypeRid": "ri.VehicleUnit.audited-for-emissions.EmissionsAuditRecord",
           "objectTypeApiName": "EmissionsAuditRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "binders",
-          "cardinality": "MANY",
-          "displayName": "binders",
-          "linkTypeRid": "ri.VehicleUnit.bound-by-binder.VinAttestationBinder",
-          "objectTypeApiName": "VinAttestationBinder",
           "status": "ACTIVE"
         }
       ],
@@ -1721,7 +2055,7 @@
         "aliases": [],
         "apiName": "VehicleUnit",
         "datasources": [],
-        "description": "A physical heavy truck in production, tracked from frame fabrication through final VIN attestation.",
+        "description": "A physical heavy truck in production, tracked from frame fabrication through final marriage and road test.",
         "displayName": "Vehicle Unit",
         "icon": {
           "color": "#2D72D2",
@@ -1731,12 +2065,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "completedAt": {
+          "cabSerial": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompletedAt",
-            "rid": "ri.VehicleUnit.completedAt",
+            "displayName": "CabSerial",
+            "rid": "ri.VehicleUnit.cabSerial",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VehicleUnit.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1803,12 +2149,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "frameSerial": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FrameSerial",
+            "rid": "ri.VehicleUnit.frameSerial",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.VehicleUnit.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VehicleUnit.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "powertrainLotId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PowertrainLotId",
+            "rid": "ri.VehicleUnit.powertrainLotId",
             "status": {
               "type": "active"
             },
@@ -1827,24 +2209,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "StartedAt",
-            "rid": "ri.VehicleUnit.startedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "steelLotId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SteelLotId",
-            "rid": "ri.VehicleUnit.steelLotId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VehicleUnit.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1897,7 +2267,7 @@
     "VinAttestationBinder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1906,12 +2276,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "vehicleUnits",
+          "apiName": "aggregatedAttestation",
           "cardinality": "ONE",
-          "displayName": "vehicleUnits",
+          "displayName": "aggregatedAttestation",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VehicleUnit.bound-by-binder.VinAttestationBinder",
-          "objectTypeApiName": "VehicleUnit",
+          "linkTypeRid": "ri.QualityAttestation.binder-aggregates-attestations.VinAttestationBinder",
+          "objectTypeApiName": "QualityAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -1919,7 +2289,7 @@
         "aliases": [],
         "apiName": "VinAttestationBinder",
         "datasources": [],
-        "description": "The final binder record that aggregates all stage attestations and issues the VIN for a completed vehicle.",
+        "description": "The final binder record that aggregates all stage attestations and binds them to a VIN for regulatory submission and settlement.",
         "displayName": "VIN Attestation Binder",
         "icon": {
           "color": "#2D72D2",
@@ -1929,12 +2299,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "boundAt": {
+          "binderDigest": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "BoundAt",
-            "rid": "ri.VinAttestationBinder.boundAt",
+            "displayName": "BinderDigest",
+            "rid": "ri.VinAttestationBinder.binderDigest",
             "status": {
               "type": "active"
             },
@@ -1947,6 +2317,18 @@
             },
             "displayName": "BoundVin",
             "rid": "ri.VinAttestationBinder.boundVin",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VinAttestationBinder.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2013,12 +2395,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReleased": {
+          "isSettlementReady": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsReleased",
-            "rid": "ri.VinAttestationBinder.isReleased",
+            "displayName": "IsSettlementReady",
+            "rid": "ri.VinAttestationBinder.isSettlementReady",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VinAttestationBinder.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VinAttestationBinder.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sealedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SealedAt",
+            "rid": "ri.VinAttestationBinder.sealedAt",
             "status": {
               "type": "active"
             },
@@ -2067,54 +2485,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "sarutahikoHeavyTruckManufacturingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "sarutahikoHeavyTruckManufacturingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.sarutahiko-heavy-truck-manufacturing-to-repository-anchor.VehicleOrder",
+          "objectTypeApiName": "VehicleOrder",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "sarutahikoHeavyTruckManufacturingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "sarutahikoHeavyTruckManufacturingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.sarutahiko-heavy-truck-manufacturing-to-canonical-parent.VehicleOrder",
+          "objectTypeApiName": "VehicleOrder",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSarutahiko",
-    "description": "Ontology for the end-to-end heavy-truck production pipeline from frame fabrication through VIN attestation, tracking each vehicle through its manufacturing cells and quality gates.",
+    "description": "Ontology for the Sarutahiko heavy-truck manufacturing orchestrator, governing end-to-end production from frame fabrication through final marriage and VIN attestation across modular manufacturing cells",
     "displayName": "Sarutahiko Heavy Truck Manufacturing Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sarutahiko-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

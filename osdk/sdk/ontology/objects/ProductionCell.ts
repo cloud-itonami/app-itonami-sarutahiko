@@ -17,41 +17,64 @@ import type {
 
 export namespace ProductionCell {
   export type PropertyKeys =
-    | 'cellName'
-    | 'cellSequence'
+    | 'canonicalTargetId'
+    | 'capacityPerShift'
+    | 'cellCode'
     | 'createdAt'
+    | 'currentThroughput'
+    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
     | 'lastMaintenanceTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly vehicleUnits: $SingleLinkAccessor<VehicleUnit>;
+    readonly processedUnits: $SingleLinkAccessor<VehicleUnit>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CellSequence'
+     *   display name: 'CapacityPerShift'
      */
-    readonly cellSequence: $PropType['integer'] | undefined;
+    readonly capacityPerShift: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellCode'
+     */
+    readonly cellCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CurrentThroughput'
+     */
+    readonly currentThroughput: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayName'
+     */
+    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +111,18 @@ export namespace ProductionCell {
      *   display name: 'LastMaintenanceTimestamp'
      */
     readonly lastMaintenanceTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +165,7 @@ export interface ProductionCell extends $ObjectTypeDefinition {
     strictProps: ProductionCell.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProductionCell';
-    description: 'A manufacturing cell (frame fabrication, powertrain assembly, cab body forming, etc.) that processes vehicles at a defined stage.';
+    description: 'A modular manufacturing cell (frame fabrication, powertrain assembly, cab body forming, electrical integration, paint finishing, final marriage, quality road test, emissions audit)';
     displayName: 'Production Cell';
     icon: {
       type: 'blueprint';
@@ -139,13 +174,13 @@ export interface ProductionCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      vehicleUnits: $ObjectMetadata.Link<VehicleUnit, false>;
+      processedUnits: $ObjectMetadata.Link<VehicleUnit, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,21 +189,39 @@ export interface ProductionCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellName'
+       *   display name: 'CanonicalTargetId'
        */
-      cellName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CellSequence'
+       *   display name: 'CapacityPerShift'
        */
-      cellSequence: $PropertyDef<'integer', 'nullable', 'single'>;
+      capacityPerShift: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellCode'
+       */
+      cellCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CurrentThroughput'
+       */
+      currentThroughput: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayName'
+       */
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +258,18 @@ export interface ProductionCell extends $ObjectTypeDefinition {
        *   display name: 'LastMaintenanceTimestamp'
        */
       lastMaintenanceTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
