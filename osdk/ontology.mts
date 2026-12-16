@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-sarutahiko under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objVehicleOrder = defineObject({
   apiName: "VehicleOrder",
   displayName: "Vehicle Order",
   pluralDisplayName: "Vehicle Orders",
-  description: "A customer order for a heavy truck specifying configuration, drive type, and delivery requirements.",
+  description: "A customer order for a Class-8 heavy truck specifying configuration, drive layout, and delivery window.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -95,33 +139,14 @@ export const objVehicleOrder = defineObject({
     driveConfiguration: str(),
     requestedDeliveryDate: ts(),
     orderStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objProductionCell = defineObject({
-  apiName: "ProductionCell",
-  displayName: "Production Cell",
-  pluralDisplayName: "Production Cells",
-  description: "A manufacturing cell (frame fabrication, powertrain assembly, cab body forming, etc.) that processes vehicles at a defined stage.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    cellName: str(),
-    cellSequence: int(),
-    isActive: bool(),
-    lastMaintenanceTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isLocked: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,7 +156,7 @@ export const objVehicleUnit = defineObject({
   apiName: "VehicleUnit",
   displayName: "Vehicle Unit",
   pluralDisplayName: "Vehicle Units",
-  description: "A physical heavy truck in production, tracked from frame fabrication through final VIN attestation.",
+  description: "A physical heavy truck in production, tracked from frame fabrication through final marriage and road test.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -140,13 +165,44 @@ export const objVehicleUnit = defineObject({
     vin: str(),
     currentCell: str(),
     productionStage: str(),
-    steelLotId: str(),
-    startedAt: ts(),
-    completedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    frameSerial: str(),
+    powertrainLotId: str(),
+    cabSerial: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objProductionCell = defineObject({
+  apiName: "ProductionCell",
+  displayName: "Production Cell",
+  pluralDisplayName: "Production Cells",
+  description: "A modular manufacturing cell (frame fabrication, powertrain assembly, cab body forming, electrical integration, paint finishing, final marriage, quality road test, emissions audit)",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    cellCode: str(),
+    displayName: str(),
+    capacityPerShift: int(),
+    currentThroughput: int(),
+    isActive: bool(),
+    lastMaintenanceTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,7 +212,7 @@ export const objQualityAttestation = defineObject({
   apiName: "QualityAttestation",
   displayName: "Quality Attestation",
   pluralDisplayName: "Quality Attestations",
-  description: "A signed attestation record for a specific manufacturing stage (frame, electrical, emissions, paint, powertrain, marriage, road test).",
+  description: "A signed quality attestation record for a specific production stage, binding the attestation digest to the vehicle unit and cell.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -165,12 +221,14 @@ export const objQualityAttestation = defineObject({
     attestationType: str(),
     signedBy: str(),
     signedAt: ts(),
-    passResult: bool(),
-    defectNotes: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isEgressPermitted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,20 +238,24 @@ export const objEmissionsAuditRecord = defineObject({
   apiName: "EmissionsAuditRecord",
   displayName: "Emissions Audit Record",
   pluralDisplayName: "Emissions Audit Records",
-  description: "An emissions compliance audit record for a vehicle unit, capturing regulatory test results.",
+  description: "An emissions audit record capturing regulatory compliance measurements for a vehicle unit prior to release.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    noxEmissionLevel: dbl(),
-    pmEmissionLevel: dbl(),
+    noxEmission: dbl(),
+    pmEmission: dbl(),
+    fuelConsumption: dbl(),
     auditResult: str(),
     auditedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,7 +265,7 @@ export const objVinAttestationBinder = defineObject({
   apiName: "VinAttestationBinder",
   displayName: "VIN Attestation Binder",
   pluralDisplayName: "VIN Attestation Binders",
-  description: "The final binder record that aggregates all stage attestations and issues the VIN for a completed vehicle.",
+  description: "The final binder record that aggregates all stage attestations and binds them to a VIN for regulatory submission and settlement.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -211,12 +273,16 @@ export const objVinAttestationBinder = defineObject({
     entityId: str(),
     boundVin: str(),
     totalAttestations: int(),
-    boundAt: ts(),
-    isReleased: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    binderDigest: str(),
+    isSettlementReady: bool(),
+    sealedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -236,9 +302,9 @@ export const linkOrderedVehicleUnits = defineLink({
   toMany: {
     object: objVehicleUnit,
     metadata: {
-      apiName: "parentOrder",
-      displayName: "parentOrder",
-      pluralDisplayName: "parentOrder",
+      apiName: "sourceOrder",
+      displayName: "sourceOrder",
+      pluralDisplayName: "sourceOrder",
       visibility: "NORMAL",
     },
   },
@@ -250,26 +316,26 @@ export const linkProcessedByCell = defineLink({
   one: {
     object: objVehicleUnit,
     metadata: {
-      apiName: "cells",
-      displayName: "cells",
-      pluralDisplayName: "cells",
+      apiName: "productionCells",
+      displayName: "productionCells",
+      pluralDisplayName: "productionCells",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objProductionCell,
     metadata: {
-      apiName: "vehicleUnits",
-      displayName: "vehicleUnits",
-      pluralDisplayName: "vehicleUnits",
+      apiName: "processedUnits",
+      displayName: "processedUnits",
+      pluralDisplayName: "processedUnits",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkHasQualityAttestations = defineLink({
-  apiName: "hasQualityAttestations",
+export const linkAttestedByQuality = defineLink({
+  apiName: "attestedByQuality",
   one: {
     object: objVehicleUnit,
     metadata: {
@@ -282,66 +348,112 @@ export const linkHasQualityAttestations = defineLink({
   toMany: {
     object: objQualityAttestation,
     metadata: {
-      apiName: "vehicleUnit",
-      displayName: "vehicleUnit",
-      pluralDisplayName: "vehicleUnit",
+      apiName: "attestedUnit",
+      displayName: "attestedUnit",
+      pluralDisplayName: "attestedUnit",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkHasEmissionsAudit = defineLink({
-  apiName: "hasEmissionsAudit",
+export const linkAuditedForEmissions = defineLink({
+  apiName: "auditedForEmissions",
   one: {
     object: objVehicleUnit,
     metadata: {
-      apiName: "emissionsAudits",
-      displayName: "emissionsAudits",
-      pluralDisplayName: "emissionsAudits",
+      apiName: "emissionsAuditRecords",
+      displayName: "emissionsAuditRecords",
+      pluralDisplayName: "emissionsAuditRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objEmissionsAuditRecord,
     metadata: {
-      apiName: "vehicleUnit",
-      displayName: "vehicleUnit",
-      pluralDisplayName: "vehicleUnit",
+      apiName: "auditedUnit",
+      displayName: "auditedUnit",
+      pluralDisplayName: "auditedUnit",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBoundByBinder = defineLink({
-  apiName: "boundByBinder",
+export const linkBinderAggregatesAttestations = defineLink({
+  apiName: "binderAggregatesAttestations",
   one: {
-    object: objVehicleUnit,
+    object: objQualityAttestation,
     metadata: {
-      apiName: "binders",
-      displayName: "binders",
-      pluralDisplayName: "binders",
+      apiName: "vinAttestationBinders",
+      displayName: "vinAttestationBinders",
+      pluralDisplayName: "vinAttestationBinders",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objVinAttestationBinder,
     metadata: {
-      apiName: "vehicleUnits",
-      displayName: "vehicleUnits",
-      pluralDisplayName: "vehicleUnits",
+      apiName: "aggregatedAttestation",
+      displayName: "aggregatedAttestation",
+      pluralDisplayName: "aggregatedAttestation",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "sarutahikoHeavyTruckManufacturingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "sarutahikoHeavyTruckManufacturingGovernedRecords",
+      displayName: "sarutahikoHeavyTruckManufacturingGovernedRecords",
+      pluralDisplayName: "sarutahikoHeavyTruckManufacturingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVehicleOrder,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "sarutahikoHeavyTruckManufacturingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "sarutahikoHeavyTruckManufacturingDomainItems",
+      displayName: "sarutahikoHeavyTruckManufacturingDomainItems",
+      pluralDisplayName: "sarutahikoHeavyTruckManufacturingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVehicleOrder,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionInitiateFrameFabrication = defineCreateObjectAction({
   objectType: objVehicleUnit,
   apiName: "initiate-frame-fabrication",
   displayName: "Initiate Frame Fabrication",
-  description: "Transitions a vehicle unit into the frame fabrication cell, consuming steel lot material and starting the production cycle.",
+  description: "Creates a new VehicleUnit from a locked VehicleOrder, assigns a VIN, and transitions the unit into the frame fabrication cell.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -360,7 +472,7 @@ export const actionSignStageAttestation = defineCreateObjectAction({
   objectType: objQualityAttestation,
   apiName: "sign-stage-attestation",
   displayName: "Sign Stage Attestation",
-  description: "Records a signed quality attestation for a manufacturing stage, validating pass/fail and defect notes.",
+  description: "Creates and signs a QualityAttestation for a given production stage, computing the validation digest and binding it to the attesting authority DID.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -379,32 +491,13 @@ export const actionConductEmissionsAudit = defineCreateObjectAction({
   objectType: objEmissionsAuditRecord,
   apiName: "conduct-emissions-audit",
   displayName: "Conduct Emissions Audit",
-  description: "Logs NOx and PM emission measurements and records the overall audit result for a vehicle unit.",
+  description: "Records NOx, PM, and fuel consumption measurements for a VehicleUnit and determines pass/fail against regulatory thresholds.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    noxEmissionLevel: reqDbl(),
-    pmEmissionLevel: reqDbl(),
-    auditResult: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionBindVinAttestation = defineCreateObjectAction({
-  objectType: objVinAttestationBinder,
-  apiName: "bind-vin-attestation",
-  displayName: "Bind VIN Attestation",
-  description: "Aggregates all stage attestations for a vehicle unit and issues the final 17-character VIN.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    boundVin: reqStr(),
-    totalAttestations: reqInt(),
-    boundAt: reqTs(),
+    noxEmission: reqDbl(),
+    pmEmission: reqDbl(),
+    fuelConsumption: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -417,13 +510,32 @@ export const actionReleaseVehicleUnit = defineCreateObjectAction({
   objectType: objVehicleUnit,
   apiName: "release-vehicle-unit",
   displayName: "Release Vehicle Unit",
-  description: "Marks a completed vehicle unit as released for delivery, advancing its production stage to final.",
+  description: "Marks a VehicleUnit as road-test-passed and ready for final settlement, transitioning its production stage to released.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     vin: reqStr(),
     currentCell: reqStr(),
     productionStage: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionBindVinAttestation = defineCreateObjectAction({
+  objectType: objVinAttestationBinder,
+  apiName: "bind-vin-attestation",
+  displayName: "Bind VIN Attestation",
+  description: "Aggregates all QualityAttestations for a VehicleUnit into a VinAttestationBinder, computing the binder digest and checking settlement readiness.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    boundVin: reqStr(),
+    totalAttestations: reqInt(),
+    binderDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

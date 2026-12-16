@@ -19,18 +19,22 @@ export namespace EmissionsAuditRecord {
   export type PropertyKeys =
     | 'auditedAt'
     | 'auditResult'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fuelConsumption'
     | 'governanceStatus'
-    | 'noxEmissionLevel'
-    | 'pmEmissionLevel'
+    | 'noxEmission'
+    | 'ontologyVerificationState'
+    | 'pmEmission'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly vehicleUnit: $SingleLinkAccessor<VehicleUnit>;
+    readonly auditedUnit: $SingleLinkAccessor<VehicleUnit>;
   }
 
   export interface Props {
@@ -46,6 +50,12 @@ export namespace EmissionsAuditRecord {
      *   display name: 'AuditResult'
      */
     readonly auditResult: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +83,39 @@ export namespace EmissionsAuditRecord {
     /**
      *   property status: active
      *
+     *   display name: 'FuelConsumption'
+     */
+    readonly fuelConsumption: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NoxEmissionLevel'
+     *   display name: 'NoxEmission'
      */
-    readonly noxEmissionLevel: $PropType['double'] | undefined;
+    readonly noxEmission: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PmEmissionLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pmEmissionLevel: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PmEmission'
+     */
+    readonly pmEmission: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface EmissionsAuditRecord extends $ObjectTypeDefinition {
     strictProps: EmissionsAuditRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EmissionsAuditRecord';
-    description: 'An emissions compliance audit record for a vehicle unit, capturing regulatory test results.';
+    description: 'An emissions audit record capturing regulatory compliance measurements for a vehicle unit prior to release.';
     displayName: 'Emissions Audit Record';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface EmissionsAuditRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      vehicleUnit: $ObjectMetadata.Link<VehicleUnit, false>;
+      auditedUnit: $ObjectMetadata.Link<VehicleUnit, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,6 +191,12 @@ export interface EmissionsAuditRecord extends $ObjectTypeDefinition {
        *   display name: 'AuditResult'
        */
       auditResult: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +224,39 @@ export interface EmissionsAuditRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FuelConsumption'
+       */
+      fuelConsumption: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NoxEmissionLevel'
+       *   display name: 'NoxEmission'
        */
-      noxEmissionLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      noxEmission: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PmEmissionLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      pmEmissionLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PmEmission'
+       */
+      pmEmission: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

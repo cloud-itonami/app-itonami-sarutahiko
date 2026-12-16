@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VehicleUnit } from './VehicleUnit.js';
+import type { QualityAttestation } from './QualityAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +17,45 @@ import type {
 
 export namespace VinAttestationBinder {
   export type PropertyKeys =
-    | 'boundAt'
+    | 'binderDigest'
     | 'boundVin'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReleased'
+    | 'isSettlementReady'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sealedAt'
     | 'totalAttestations'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly vehicleUnits: $SingleLinkAccessor<VehicleUnit>;
+    readonly aggregatedAttestation: $SingleLinkAccessor<QualityAttestation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BoundAt'
+     *   display name: 'BinderDigest'
      */
-    readonly boundAt: $PropType['timestamp'] | undefined;
+    readonly binderDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'BoundVin'
      */
     readonly boundVin: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +89,27 @@ export namespace VinAttestationBinder {
     /**
      *   property status: active
      *
-     *   display name: 'IsReleased'
+     *   display name: 'IsSettlementReady'
      */
-    readonly isReleased: $PropType['boolean'] | undefined;
+    readonly isSettlementReady: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SealedAt'
+     */
+    readonly sealedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface VinAttestationBinder extends $ObjectTypeDefinition {
     strictProps: VinAttestationBinder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VinAttestationBinder';
-    description: 'The final binder record that aggregates all stage attestations and issues the VIN for a completed vehicle.';
+    description: 'The final binder record that aggregates all stage attestations and binds them to a VIN for regulatory submission and settlement.';
     displayName: 'VIN Attestation Binder';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface VinAttestationBinder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      vehicleUnits: $ObjectMetadata.Link<VehicleUnit, false>;
+      aggregatedAttestation: $ObjectMetadata.Link<QualityAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +182,21 @@ export interface VinAttestationBinder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BoundAt'
+       *   display name: 'BinderDigest'
        */
-      boundAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      binderDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'BoundVin'
        */
       boundVin: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +230,27 @@ export interface VinAttestationBinder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReleased'
+       *   display name: 'IsSettlementReady'
        */
-      isReleased: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSettlementReady: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SealedAt'
+       */
+      sealedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

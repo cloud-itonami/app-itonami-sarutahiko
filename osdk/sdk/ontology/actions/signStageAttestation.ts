@@ -17,17 +17,17 @@ export namespace signStageAttestation {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    defectNotes: {
-      displayName: 'DefectNotes';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,11 +53,23 @@ export namespace signStageAttestation {
       nullable: false;
       type: 'string';
     };
-    passResult: {
-      displayName: 'PassResult';
+    isEgressPermitted: {
+      displayName: 'IsEgressPermitted';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     signedAt: {
       displayName: 'SignedAt';
@@ -86,14 +98,14 @@ export namespace signStageAttestation {
   };
 
   /**
-   * Records a signed quality attestation for a manufacturing stage, validating pass/fail and defect notes.
+   * Creates and signs a QualityAttestation for a given production stage, computing the validation digest and binding it to the attesting authority DID.
    */
   export interface Params {
     readonly attestationType: ActionParam.PrimitiveType<'string'>;
 
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly defectNotes?: ActionParam.PrimitiveType<'string'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,7 +115,11 @@ export namespace signStageAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly passResult?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isEgressPermitted?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly signedAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -117,7 +133,7 @@ export namespace signStageAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a signed quality attestation for a manufacturing stage, validating pass/fail and defect notes.
+     * Creates and signs a QualityAttestation for a given production stage, computing the validation digest and binding it to the attesting authority DID.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: signStageAttestation.Params,
@@ -132,20 +148,22 @@ export namespace signStageAttestation {
 }
 
 /**
- * Records a signed quality attestation for a manufacturing stage, validating pass/fail and defect notes.
+ * Creates and signs a QualityAttestation for a given production stage, computing the validation digest and binding it to the attesting authority DID.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} attestationType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [defectNotes]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [passResult]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEgressPermitted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} signedAt
  * @param {ActionParam.PrimitiveType<"string">} signedBy
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +172,7 @@ export namespace signStageAttestation {
 export interface signStageAttestation extends ActionDefinition<signStageAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'signStageAttestation';
-    description: 'Records a signed quality attestation for a manufacturing stage, validating pass/fail and defect notes.';
+    description: 'Creates and signs a QualityAttestation for a given production stage, computing the validation digest and binding it to the attesting authority DID.';
     displayName: 'Sign Stage Attestation';
     modifiedEntities: {
       QualityAttestation: {

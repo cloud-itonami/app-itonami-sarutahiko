@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.sarutahikoheavytruckmanufacturing" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiSarutahiko" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Sarutahiko Heavy Truck Manufacturing Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the end-to-end heavy-truck production pipeline from frame fabrication through VIN attestation, tracking each vehicle through its manufacturing cells and quality gates." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for the Sarutahiko heavy-truck manufacturing orchestrator, governing end-to-end production from frame fabrication through final marriage and VIN attestation across modular manufacturing cells" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "sarutahikoHeavyTruckManufacturingToRepositoryAnchor",
+    "fromObject": "VehicleOrder",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "sarutahikoHeavyTruckManufacturingToCanonicalParent",
+    "fromObject": "VehicleOrder",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/sarutahiko-heavy-truck-manufacturing-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -18,8 +40,8 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "VehicleOrder": "entityId",
-  "ProductionCell": "entityId",
   "VehicleUnit": "entityId",
+  "ProductionCell": "entityId",
   "QualityAttestation": "entityId",
   "EmissionsAuditRecord": "entityId",
   "VinAttestationBinder": "entityId"
@@ -37,12 +59,12 @@ export const ACTION_BINDINGS = {
     "objectType": "EmissionsAuditRecord",
     "primaryKey": "entityId"
   },
-  "bind-vin-attestation": {
-    "objectType": "VinAttestationBinder",
-    "primaryKey": "entityId"
-  },
   "release-vehicle-unit": {
     "objectType": "VehicleUnit",
+    "primaryKey": "entityId"
+  },
+  "bind-vin-attestation": {
+    "objectType": "VinAttestationBinder",
     "primaryKey": "entityId"
   }
 } as const;

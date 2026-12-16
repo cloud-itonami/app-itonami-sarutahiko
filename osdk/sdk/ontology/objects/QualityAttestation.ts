@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { VehicleUnit } from './VehicleUnit.js';
+import type { VinAttestationBinder } from './VinAttestationBinder.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +19,23 @@ import type {
 export namespace QualityAttestation {
   export type PropertyKeys =
     | 'attestationType'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'defectNotes'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'passResult'
+    | 'isEgressPermitted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'signedAt'
     | 'signedBy'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly vehicleUnit: $SingleLinkAccessor<VehicleUnit>;
+    readonly attestedUnit: $SingleLinkAccessor<VehicleUnit>;
+    readonly vinAttestationBinders: VinAttestationBinder.ObjectSet;
   }
 
   export interface Props {
@@ -44,15 +48,15 @@ export namespace QualityAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DefectNotes'
+     *   display name: 'CreatedAt'
      */
-    readonly defectNotes: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +84,21 @@ export namespace QualityAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'PassResult'
+     *   display name: 'IsEgressPermitted'
      */
-    readonly passResult: $PropType['boolean'] | undefined;
+    readonly isEgressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +153,7 @@ export interface QualityAttestation extends $ObjectTypeDefinition {
     strictProps: QualityAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'QualityAttestation';
-    description: 'A signed attestation record for a specific manufacturing stage (frame, electrical, emissions, paint, powertrain, marriage, road test).';
+    description: 'A signed quality attestation record for a specific production stage, binding the attestation digest to the vehicle unit and cell.';
     displayName: 'Quality Attestation';
     icon: {
       type: 'blueprint';
@@ -146,13 +162,14 @@ export interface QualityAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      vehicleUnit: $ObjectMetadata.Link<VehicleUnit, false>;
+      attestedUnit: $ObjectMetadata.Link<VehicleUnit, false>;
+      vinAttestationBinders: $ObjectMetadata.Link<VinAttestationBinder, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +184,15 @@ export interface QualityAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DefectNotes'
+       *   display name: 'CreatedAt'
        */
-      defectNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +220,21 @@ export interface QualityAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PassResult'
+       *   display name: 'IsEgressPermitted'
        */
-      passResult: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEgressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

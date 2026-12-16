@@ -6,57 +6,65 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-sarutahiko")
   (:iri-base "https://itonami.cloud/ns/sarutahiko-heavy-truck-manufacturing#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :sarutahiko-heavy-truck-manufacturing/VehicleOrder
     (:extends [:kotoba/Resource])
-    (:implements [:sarutahiko-heavy-truck-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sarutahiko-heavy-truck-manufacturing/entityId)
-    (:required [:sarutahiko-heavy-truck-manufacturing/entityId :sarutahiko-heavy-truck-manufacturing/orderNumber :sarutahiko-heavy-truck-manufacturing/gvwrClass :sarutahiko-heavy-truck-manufacturing/driveConfiguration :sarutahiko-heavy-truck-manufacturing/requestedDeliveryDate :sarutahiko-heavy-truck-manufacturing/orderStatus])
-    (:invariant "A VehicleUnit must have consumed exactly one steelLotId before entering the cab-body-forming cell.")
-    (:meaning "Generative production cycle that metabolizes raw steel and powertrain lots into finished heavy trucks."))
-
-  (class :sarutahiko-heavy-truck-manufacturing/ProductionCell
-    (:extends [:kotoba/Resource])
-    (:implements [:sarutahiko-heavy-truck-manufacturing/DomainGovernedArtifact])
-    (:primary-key :sarutahiko-heavy-truck-manufacturing/entityId)
-    (:required [:sarutahiko-heavy-truck-manufacturing/entityId :sarutahiko-heavy-truck-manufacturing/cellName :sarutahiko-heavy-truck-manufacturing/cellSequence :sarutahiko-heavy-truck-manufacturing/isActive :sarutahiko-heavy-truck-manufacturing/lastMaintenanceTimestamp])
-    (:invariant "A VehicleUnit's productionStage must never regress to a prior cell; cellSequence must be monotonically increasing.")
-    (:meaning "Enforces ordered progression through the modular line architecture from frame fabrication to VIN attestation."))
+    (:required [:sarutahiko-heavy-truck-manufacturing/entityId :sarutahiko-heavy-truck-manufacturing/orderNumber :sarutahiko-heavy-truck-manufacturing/gvwrClass :sarutahiko-heavy-truck-manufacturing/driveConfiguration :sarutahiko-heavy-truck-manufacturing/requestedDeliveryDate :sarutahiko-heavy-truck-manufacturing/orderStatus :sarutahiko-heavy-truck-manufacturing/isLocked])
+    (:invariant "A VehicleUnit may only enter frame fabrication when its source VehicleOrder is locked and no prior frame serial exists.")
+    (:meaning "State machine governing frame serial assignment and VIN stamping"))
 
   (class :sarutahiko-heavy-truck-manufacturing/VehicleUnit
     (:extends [:kotoba/Resource])
-    (:implements [:sarutahiko-heavy-truck-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sarutahiko-heavy-truck-manufacturing/entityId)
-    (:required [:sarutahiko-heavy-truck-manufacturing/entityId :sarutahiko-heavy-truck-manufacturing/vin :sarutahiko-heavy-truck-manufacturing/currentCell :sarutahiko-heavy-truck-manufacturing/productionStage :sarutahiko-heavy-truck-manufacturing/steelLotId :sarutahiko-heavy-truck-manufacturing/startedAt :sarutahiko-heavy-truck-manufacturing/completedAt])
-    (:invariant "A VinAttestationBinder cannot be bound unless all required QualityAttestation records have passResult equal to true.")
-    (:meaning "Links all stage attestations (frame, electrical, emissions, paint, powertrain, marriage, road test) into a single auditable chain."))
+    (:required [:sarutahiko-heavy-truck-manufacturing/entityId :sarutahiko-heavy-truck-manufacturing/vin :sarutahiko-heavy-truck-manufacturing/currentCell :sarutahiko-heavy-truck-manufacturing/productionStage :sarutahiko-heavy-truck-manufacturing/frameSerial :sarutahiko-heavy-truck-manufacturing/powertrainLotId :sarutahiko-heavy-truck-manufacturing/cabSerial])
+    (:invariant "Powertrain lot assignment requires a valid frameSerial and the unit must be in the powertrain-assembly stage.")
+    (:meaning "State machine governing powertrain lot consumption and torque verification"))
+
+  (class :sarutahiko-heavy-truck-manufacturing/ProductionCell
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :sarutahiko-heavy-truck-manufacturing/entityId)
+    (:required [:sarutahiko-heavy-truck-manufacturing/entityId :sarutahiko-heavy-truck-manufacturing/cellCode :sarutahiko-heavy-truck-manufacturing/displayName :sarutahiko-heavy-truck-manufacturing/capacityPerShift :sarutahiko-heavy-truck-manufacturing/currentThroughput :sarutahiko-heavy-truck-manufacturing/isActive :sarutahiko-heavy-truck-manufacturing/lastMaintenanceTimestamp])
+    (:invariant "Cab serial assignment requires completion of powertrain assembly and a valid frameSerial.")
+    (:meaning "State machine governing cab press forming and cab serial assignment"))
 
   (class :sarutahiko-heavy-truck-manufacturing/QualityAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:sarutahiko-heavy-truck-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sarutahiko-heavy-truck-manufacturing/entityId)
-    (:required [:sarutahiko-heavy-truck-manufacturing/entityId :sarutahiko-heavy-truck-manufacturing/attestationType :sarutahiko-heavy-truck-manufacturing/signedBy :sarutahiko-heavy-truck-manufacturing/signedAt :sarutahiko-heavy-truck-manufacturing/passResult :sarutahiko-heavy-truck-manufacturing/defectNotes])
-    (:invariant "An EmissionsAuditRecord with auditResult of fail must block the vehicle unit from proceeding to the VIN attestation binder.")
-    (:meaning "Regulatory compliance gate ensuring NOx and PM emissions fall within Class-8 heavy truck thresholds."))
+    (:required [:sarutahiko-heavy-truck-manufacturing/entityId :sarutahiko-heavy-truck-manufacturing/attestationType :sarutahiko-heavy-truck-manufacturing/signedBy :sarutahiko-heavy-truck-manufacturing/signedAt :sarutahiko-heavy-truck-manufacturing/isEgressPermitted])
+    (:invariant "Marriage requires both a valid cabSerial and a completed frameSerial with passing electrical integration attestation.")
+    (:meaning "State machine governing cab-to-frame coupling and marriage attestation"))
 
   (class :sarutahiko-heavy-truck-manufacturing/EmissionsAuditRecord
     (:extends [:kotoba/Resource])
-    (:implements [:sarutahiko-heavy-truck-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sarutahiko-heavy-truck-manufacturing/entityId)
-    (:required [:sarutahiko-heavy-truck-manufacturing/entityId :sarutahiko-heavy-truck-manufacturing/noxEmissionLevel :sarutahiko-heavy-truck-manufacturing/pmEmissionLevel :sarutahiko-heavy-truck-manufacturing/auditResult :sarutahiko-heavy-truck-manufacturing/auditedAt])
-    (:invariant "A VehicleOrder's orderStatus must transition through initiated, in-production, quality-cleared, and delivered in strict sequence.")
-    (:meaning "Tracks the lifecycle of a customer order from placement through production to delivery."))
+    (:required [:sarutahiko-heavy-truck-manufacturing/entityId :sarutahiko-heavy-truck-manufacturing/noxEmission :sarutahiko-heavy-truck-manufacturing/pmEmission :sarutahiko-heavy-truck-manufacturing/fuelConsumption :sarutahiko-heavy-truck-manufacturing/auditResult :sarutahiko-heavy-truck-manufacturing/auditedAt])
+    (:invariant "Road test may only commence when the unit has passed marriage, paint finishing, and electrical integration attestations.")
+    (:meaning "State machine governing road test execution and pass/fail determination"))
 
   (class :sarutahiko-heavy-truck-manufacturing/VinAttestationBinder
     (:extends [:kotoba/Resource])
-    (:implements [:sarutahiko-heavy-truck-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sarutahiko-heavy-truck-manufacturing/entityId)
-    (:required [:sarutahiko-heavy-truck-manufacturing/entityId :sarutahiko-heavy-truck-manufacturing/boundVin :sarutahiko-heavy-truck-manufacturing/totalAttestations :sarutahiko-heavy-truck-manufacturing/boundAt :sarutahiko-heavy-truck-manufacturing/isReleased])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The final binder record that aggregates all stage attestations and issues the VIN for a completed vehicle."))
+    (:required [:sarutahiko-heavy-truck-manufacturing/entityId :sarutahiko-heavy-truck-manufacturing/boundVin :sarutahiko-heavy-truck-manufacturing/totalAttestations :sarutahiko-heavy-truck-manufacturing/binderDigest :sarutahiko-heavy-truck-manufacturing/isSettlementReady :sarutahiko-heavy-truck-manufacturing/sealedAt])
+    (:invariant "Emissions audit requires a road-test-passed unit with a valid VIN and all prior stage attestations signed.")
+    (:meaning "State machine governing emissions measurement and regulatory compliance"))
 
   (relation :sarutahiko-heavy-truck-manufacturing/orderedVehicleUnits
     (:from :sarutahiko-heavy-truck-manufacturing/VehicleOrder)
@@ -68,49 +76,61 @@
     (:to :sarutahiko-heavy-truck-manufacturing/ProductionCell)
     (:foreign-key :sarutahiko-heavy-truck-manufacturing/entityId))
 
-  (relation :sarutahiko-heavy-truck-manufacturing/hasQualityAttestations
+  (relation :sarutahiko-heavy-truck-manufacturing/attestedByQuality
     (:from :sarutahiko-heavy-truck-manufacturing/VehicleUnit)
     (:to :sarutahiko-heavy-truck-manufacturing/QualityAttestation)
     (:foreign-key :sarutahiko-heavy-truck-manufacturing/entityId))
 
-  (relation :sarutahiko-heavy-truck-manufacturing/hasEmissionsAudit
+  (relation :sarutahiko-heavy-truck-manufacturing/auditedForEmissions
     (:from :sarutahiko-heavy-truck-manufacturing/VehicleUnit)
     (:to :sarutahiko-heavy-truck-manufacturing/EmissionsAuditRecord)
     (:foreign-key :sarutahiko-heavy-truck-manufacturing/entityId))
 
-  (relation :sarutahiko-heavy-truck-manufacturing/boundByBinder
-    (:from :sarutahiko-heavy-truck-manufacturing/VehicleUnit)
+  (relation :sarutahiko-heavy-truck-manufacturing/binderAggregatesAttestations
+    (:from :sarutahiko-heavy-truck-manufacturing/QualityAttestation)
     (:to :sarutahiko-heavy-truck-manufacturing/VinAttestationBinder)
     (:foreign-key :sarutahiko-heavy-truck-manufacturing/entityId))
+
+  (cross-relation :sarutahiko-heavy-truck-manufacturing/sarutahikoHeavyTruckManufacturingToRepositoryAnchor
+    (:from :sarutahiko-heavy-truck-manufacturing/VehicleOrder)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :sarutahiko-heavy-truck-manufacturing/repositoryAnchorId))
+
+  (cross-relation :sarutahiko-heavy-truck-manufacturing/sarutahikoHeavyTruckManufacturingToCanonicalParent
+    (:from :sarutahiko-heavy-truck-manufacturing/VehicleOrder)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :sarutahiko-heavy-truck-manufacturing/canonicalTargetId))
 
   (action :sarutahiko-heavy-truck-manufacturing/initiate-frame-fabrication
     (:target :sarutahiko-heavy-truck-manufacturing/VehicleUnit)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transitions a vehicle unit into the frame fabrication cell, consuming steel lot material and starting the production cycle."))
+    (:meaning "Creates a new VehicleUnit from a locked VehicleOrder, assigns a VIN, and transitions the unit into the frame fabrication cell."))
 
   (action :sarutahiko-heavy-truck-manufacturing/sign-stage-attestation
     (:target :sarutahiko-heavy-truck-manufacturing/QualityAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a signed quality attestation for a manufacturing stage, validating pass/fail and defect notes."))
+    (:meaning "Creates and signs a QualityAttestation for a given production stage, computing the validation digest and binding it to the attesting authority DID."))
 
   (action :sarutahiko-heavy-truck-manufacturing/conduct-emissions-audit
     (:target :sarutahiko-heavy-truck-manufacturing/EmissionsAuditRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Logs NOx and PM emission measurements and records the overall audit result for a vehicle unit."))
-
-  (action :sarutahiko-heavy-truck-manufacturing/bind-vin-attestation
-    (:target :sarutahiko-heavy-truck-manufacturing/VinAttestationBinder)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Aggregates all stage attestations for a vehicle unit and issues the final 17-character VIN."))
+    (:meaning "Records NOx, PM, and fuel consumption measurements for a VehicleUnit and determines pass/fail against regulatory thresholds."))
 
   (action :sarutahiko-heavy-truck-manufacturing/release-vehicle-unit
     (:target :sarutahiko-heavy-truck-manufacturing/VehicleUnit)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a completed vehicle unit as released for delivery, advancing its production stage to final."))
+    (:meaning "Marks a VehicleUnit as road-test-passed and ready for final settlement, transitioning its production stage to released."))
+
+  (action :sarutahiko-heavy-truck-manufacturing/bind-vin-attestation
+    (:target :sarutahiko-heavy-truck-manufacturing/VinAttestationBinder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Aggregates all QualityAttestations for a VehicleUnit into a VinAttestationBinder, computing the binder digest and checking settlement readiness."))
 
 )

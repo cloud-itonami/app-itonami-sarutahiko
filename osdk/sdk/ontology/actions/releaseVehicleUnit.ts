@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace releaseVehicleUnit {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completedAt: {
-      displayName: 'CompletedAt';
+    cabSerial: {
+      displayName: 'CabSerial';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,10 +53,28 @@ export namespace releaseVehicleUnit {
       nullable: false;
       type: 'string';
     };
+    frameSerial: {
+      displayName: 'FrameSerial';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    powertrainLotId: {
+      displayName: 'PowertrainLotId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     productionStage: {
@@ -59,14 +83,8 @@ export namespace releaseVehicleUnit {
       nullable: false;
       type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    steelLotId: {
-      displayName: 'SteelLotId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,10 +110,12 @@ export namespace releaseVehicleUnit {
   };
 
   /**
-   * Marks a completed vehicle unit as released for delivery, advancing its production stage to final.
+   * Marks a VehicleUnit as road-test-passed and ready for final settlement, transitioning its production stage to released.
    */
   export interface Params {
-    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly cabSerial?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,13 +127,17 @@ export namespace releaseVehicleUnit {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly frameSerial?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly powertrainLotId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly productionStage: ActionParam.PrimitiveType<'string'>;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly steelLotId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace releaseVehicleUnit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a completed vehicle unit as released for delivery, advancing its production stage to final.
+     * Marks a VehicleUnit as road-test-passed and ready for final settlement, transitioning its production stage to released.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: releaseVehicleUnit.Params,
@@ -140,22 +164,25 @@ export namespace releaseVehicleUnit {
 }
 
 /**
- * Marks a completed vehicle unit as released for delivery, advancing its production stage to final.
+ * Marks a VehicleUnit as road-test-passed and ready for final settlement, transitioning its production stage to released.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [cabSerial]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} currentCell
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} [frameSerial]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [powertrainLotId]
  * @param {ActionParam.PrimitiveType<"string">} productionStage
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
- * @param {ActionParam.PrimitiveType<"string">} [steelLotId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} vin
@@ -163,7 +190,7 @@ export namespace releaseVehicleUnit {
 export interface releaseVehicleUnit extends ActionDefinition<releaseVehicleUnit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'releaseVehicleUnit';
-    description: 'Marks a completed vehicle unit as released for delivery, advancing its production stage to final.';
+    description: 'Marks a VehicleUnit as road-test-passed and ready for final settlement, transitioning its production stage to released.';
     displayName: 'Release Vehicle Unit';
     modifiedEntities: {
       VehicleUnit: {

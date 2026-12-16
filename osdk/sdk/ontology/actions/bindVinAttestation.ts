@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace bindVinAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    boundAt: {
-      displayName: 'BoundAt';
+    binderDigest: {
+      displayName: 'BinderDigest';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     boundVin: {
       displayName: 'BoundVin';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,11 +59,29 @@ export namespace bindVinAttestation {
       nullable: false;
       type: 'string';
     };
-    isReleased: {
-      displayName: 'IsReleased';
+    isSettlementReady: {
+      displayName: 'IsSettlementReady';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sealedAt: {
+      displayName: 'SealedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     totalAttestations: {
       displayName: 'TotalAttestations';
@@ -80,12 +104,14 @@ export namespace bindVinAttestation {
   };
 
   /**
-   * Aggregates all stage attestations for a vehicle unit and issues the final 17-character VIN.
+   * Aggregates all QualityAttestations for a VehicleUnit into a VinAttestationBinder, computing the binder digest and checking settlement readiness.
    */
   export interface Params {
-    readonly boundAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly binderDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly boundVin: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,7 +123,13 @@ export namespace bindVinAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReleased?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isSettlementReady?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sealedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly totalAttestations: ActionParam.PrimitiveType<'integer'>;
 
@@ -109,7 +141,7 @@ export namespace bindVinAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Aggregates all stage attestations for a vehicle unit and issues the final 17-character VIN.
+     * Aggregates all QualityAttestations for a VehicleUnit into a VinAttestationBinder, computing the binder digest and checking settlement readiness.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: bindVinAttestation.Params,
@@ -124,20 +156,24 @@ export namespace bindVinAttestation {
 }
 
 /**
- * Aggregates all stage attestations for a vehicle unit and issues the final 17-character VIN.
+ * Aggregates all QualityAttestations for a VehicleUnit into a VinAttestationBinder, computing the binder digest and checking settlement readiness.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} boundAt
+ * @param {ActionParam.PrimitiveType<"string">} binderDigest
  * @param {ActionParam.PrimitiveType<"string">} boundVin
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReleased]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSettlementReady]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [sealedAt]
  * @param {ActionParam.PrimitiveType<"integer">} totalAttestations
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace bindVinAttestation {
 export interface bindVinAttestation extends ActionDefinition<bindVinAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'bindVinAttestation';
-    description: 'Aggregates all stage attestations for a vehicle unit and issues the final 17-character VIN.';
+    description: 'Aggregates all QualityAttestations for a VehicleUnit into a VinAttestationBinder, computing the binder digest and checking settlement readiness.';
     displayName: 'Bind VIN Attestation';
     modifiedEntities: {
       VinAttestationBinder: {
